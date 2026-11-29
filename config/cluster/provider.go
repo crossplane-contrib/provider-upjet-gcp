@@ -36,6 +36,7 @@ import (
 	"github.com/upbound/provider-gcp/v3/config/cluster/gameservices"
 	"github.com/upbound/provider-gcp/v3/config/cluster/gkehub"
 	"github.com/upbound/provider-gcp/v3/config/cluster/healthcare"
+	"github.com/upbound/provider-gcp/v3/config/cluster/iam"
 	"github.com/upbound/provider-gcp/v3/config/cluster/iap"
 	"github.com/upbound/provider-gcp/v3/config/cluster/identityplatform"
 	"github.com/upbound/provider-gcp/v3/config/cluster/kms"
@@ -91,6 +92,7 @@ func init() {
 	ProviderConfiguration.AddConfig(endpoints.Configure)
 	ProviderConfiguration.AddConfig(firebaserules.Configure)
 	ProviderConfiguration.AddConfig(gameservices.Configure)
+	ProviderConfiguration.AddConfig(iam.Configure)
 	ProviderConfiguration.AddConfig(iap.Configure)
 	ProviderConfiguration.AddConfig(identityplatform.Configure)
 	ProviderConfiguration.AddConfig(logging.Configure)

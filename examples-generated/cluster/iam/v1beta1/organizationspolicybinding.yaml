@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: iam.gcp.upbound.io/v1beta1
+kind: OrganizationsPolicyBinding
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/organizationspolicybinding
+  labels:
+    testing.upbound.io/example-name: binding-for-all-org-principals
+  name: binding-for-all-org-principals
+spec:
+  forProvider:
+    displayName: binding for all principals in the Organization
+    location: global
+    organization: "123456789"
+    policyKind: PRINCIPAL_ACCESS_BOUNDARY
+    policySelector:
+      matchLabels:
+        testing.upbound.io/example-name: pab_policy
+    target:
+      principalSet: //cloudresourcemanager.googleapis.com/organizations/123456789
+
+---
+
+apiVersion: iam.gcp.upbound.io/v1beta1
+kind: PrincipalAccessBoundaryPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/organizationspolicybinding
+  labels:
+    testing.upbound.io/example-name: pab_policy
+  name: pab-policy
+spec:
+  forProvider:
+    displayName: binding for all principals in the Organization
+    location: global
+    organization: "123456789"

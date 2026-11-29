@@ -298,8 +298,12 @@ import (
 	datasethealthcare "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/healthcare/dataset"
 	datasetiammemberhealthcare "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/healthcare/datasetiammember"
 	denypolicy "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/denypolicy"
+	folderspolicybinding "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/folderspolicybinding"
 	oauthclient "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/oauthclient"
 	oauthclientcredential "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/oauthclientcredential"
+	organizationspolicybinding "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/organizationspolicybinding"
+	principalaccessboundarypolicy "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/principalaccessboundarypolicy"
+	projectspolicybinding "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/projectspolicybinding"
 	workloadidentitypool "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/workloadidentitypool"
 	workloadidentitypoolprovider "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iam/workloadidentitypoolprovider"
 	appengineserviceiammember "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/iap/appengineserviceiammember"
@@ -743,8 +747,12 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		datasethealthcare.Setup,
 		datasetiammemberhealthcare.Setup,
 		denypolicy.Setup,
+		folderspolicybinding.Setup,
 		oauthclient.Setup,
 		oauthclientcredential.Setup,
+		organizationspolicybinding.Setup,
+		principalaccessboundarypolicy.Setup,
+		projectspolicybinding.Setup,
 		workloadidentitypool.Setup,
 		workloadidentitypoolprovider.Setup,
 		appengineserviceiammember.Setup,
@@ -1194,8 +1202,12 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		datasethealthcare.SetupGated,
 		datasetiammemberhealthcare.SetupGated,
 		denypolicy.SetupGated,
+		folderspolicybinding.SetupGated,
 		oauthclient.SetupGated,
 		oauthclientcredential.SetupGated,
+		organizationspolicybinding.SetupGated,
+		principalaccessboundarypolicy.SetupGated,
+		projectspolicybinding.SetupGated,
 		workloadidentitypool.SetupGated,
 		workloadidentitypoolprovider.SetupGated,
 		appengineserviceiammember.SetupGated,
@@ -1644,8 +1656,12 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		datasethealthcare.SetupWebhookWithManager,
 		datasetiammemberhealthcare.SetupWebhookWithManager,
 		denypolicy.SetupWebhookWithManager,
+		folderspolicybinding.SetupWebhookWithManager,
 		oauthclient.SetupWebhookWithManager,
 		oauthclientcredential.SetupWebhookWithManager,
+		organizationspolicybinding.SetupWebhookWithManager,
+		principalaccessboundarypolicy.SetupWebhookWithManager,
+		projectspolicybinding.SetupWebhookWithManager,
 		workloadidentitypool.SetupWebhookWithManager,
 		workloadidentitypoolprovider.SetupWebhookWithManager,
 		appengineserviceiammember.SetupWebhookWithManager,

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: iam.gcp.m.upbound.io/v1beta1
+kind: PrincipalAccessBoundaryPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/principalaccessboundarypolicy
+  labels:
+    testing.upbound.io/example-name: pab-policy-for-org
+  name: pab-policy-for-org
+  namespace: upbound-system
+spec:
+  forProvider:
+    displayName: PAB policy for Organization
+    location: global
+    organization: "123456789"

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: iam.gcp.upbound.io/v1beta1
+kind: PrincipalAccessBoundaryPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/principalaccessboundarypolicy
+    upjet.upbound.io/manual-intervention: "Requires roles/iam.principalAccessBoundaryAdmin, which can only be granted at the organization level; the CI service account does not have it."
+  labels:
+    testing.upbound.io/example-name: pab-policy
+  name: pab-policy
+spec:
+  forProvider:
+    organization: "123456789"
+    location: global
+    displayName: Organization boundary
+    details:
+      # enforcementVersion selects which permissions the policy can block.
+      # If omitted, the version that is current at creation time is used
+      # and kept; "latest" follows new versions automatically.
+      rules:
+        - description: Principals may only access resources of this organization
+          effect: ALLOW
+          resources:
+            - //cloudresourcemanager.googleapis.com/organizations/123456789
