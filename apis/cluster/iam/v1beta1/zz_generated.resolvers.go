@@ -17,7 +17,7 @@ import (
 	client "sigs.k8s.io/controller-runtime/pkg/client"
 )
 
-func (mg *FoldersPolicyBinding) ResolveReferences( // ResolveReferences of this FoldersPolicyBinding.
+func (mg *FolderPolicyBinding) ResolveReferences( // ResolveReferences of this FolderPolicyBinding.
 	ctx context.Context, c client.Reader) error {
 	var m xpresource.Managed
 	var l xpresource.ManagedList
@@ -141,8 +141,8 @@ func (mg *OAuthClientCredential) ResolveReferences(ctx context.Context, c client
 	return nil
 }
 
-// ResolveReferences of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
+// ResolveReferences of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
 	var m xpresource.Managed
 	var l xpresource.ManagedList
 	r := reference.NewAPIResolver(c, mg)
@@ -193,8 +193,8 @@ func (mg *OrganizationsPolicyBinding) ResolveReferences(ctx context.Context, c c
 	return nil
 }
 
-// ResolveReferences of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
+// ResolveReferences of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
 	var m xpresource.Managed
 	var l xpresource.ManagedList
 	r := reference.NewAPIResolver(c, mg)

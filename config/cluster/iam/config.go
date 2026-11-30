@@ -21,7 +21,10 @@ func Configure(p *config.Provider) {
 		TerraformName: "google_iam_principal_access_boundary_policy",
 		Extractor:     common.ExtractResourceIDFuncPath,
 	}
+	// The binding kinds use the singular form (ProjectPolicyBinding instead of the
+	// derived ProjectsPolicyBinding), consistent with ProjectIAMMember, FolderSink, ...
 	p.AddResourceConfigurator("google_iam_projects_policy_binding", func(r *config.Resource) {
+		r.Kind = "ProjectPolicyBinding"
 		r.References["policy"] = policyReference
 		r.References["project"] = config.Reference{
 			TerraformName: "google_project",
@@ -29,6 +32,7 @@ func Configure(p *config.Provider) {
 		}
 	})
 	p.AddResourceConfigurator("google_iam_folders_policy_binding", func(r *config.Resource) {
+		r.Kind = "FolderPolicyBinding"
 		r.References["policy"] = policyReference
 		r.References["folder"] = config.Reference{
 			TerraformName: "google_folder",
@@ -36,6 +40,7 @@ func Configure(p *config.Provider) {
 		}
 	})
 	p.AddResourceConfigurator("google_iam_organizations_policy_binding", func(r *config.Resource) {
+		r.Kind = "OrganizationPolicyBinding"
 		r.References["policy"] = policyReference
 	})
 }

@@ -16,8 +16,8 @@ func (l *DenyPolicyList) GetItems() []resource.Managed {
 	return items
 }
 
-// GetItems of this FoldersPolicyBindingList.
-func (l *FoldersPolicyBindingList) GetItems() []resource.Managed {
+// GetItems of this FolderPolicyBindingList.
+func (l *FolderPolicyBindingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -43,8 +43,8 @@ func (l *OAuthClientList) GetItems() []resource.Managed {
 	return items
 }
 
-// GetItems of this OrganizationsPolicyBindingList.
-func (l *OrganizationsPolicyBindingList) GetItems() []resource.Managed {
+// GetItems of this OrganizationPolicyBindingList.
+func (l *OrganizationPolicyBindingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]
@@ -61,8 +61,8 @@ func (l *PrincipalAccessBoundaryPolicyList) GetItems() []resource.Managed {
 	return items
 }
 
-// GetItems of this ProjectsPolicyBindingList.
-func (l *ProjectsPolicyBindingList) GetItems() []resource.Managed {
+// GetItems of this ProjectPolicyBindingList.
+func (l *ProjectPolicyBindingList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

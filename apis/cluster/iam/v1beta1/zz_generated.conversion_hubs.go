@@ -10,7 +10,7 @@ package v1beta1
 func (tr *DenyPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *FoldersPolicyBinding) Hub() {}
+func (tr *FolderPolicyBinding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *OAuthClient) Hub() {}
@@ -19,13 +19,13 @@ func (tr *OAuthClient) Hub() {}
 func (tr *OAuthClientCredential) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *OrganizationsPolicyBinding) Hub() {}
+func (tr *OrganizationPolicyBinding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *PrincipalAccessBoundaryPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
-func (tr *ProjectsPolicyBinding) Hub() {}
+func (tr *ProjectPolicyBinding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *WorkloadIdentityPool) Hub() {}

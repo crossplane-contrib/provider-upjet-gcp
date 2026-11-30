@@ -57,53 +57,53 @@ func (mg *DenyPolicy) SetWriteConnectionSecretToReference(r *xpv2.SecretReferenc
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
-// GetCondition of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+// GetCondition of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
-// GetDeletionPolicy of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
+// GetDeletionPolicy of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
-// GetManagementPolicies of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) GetManagementPolicies() xpv2.ManagementPolicies {
+// GetManagementPolicies of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
-// GetProviderConfigReference of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) GetProviderConfigReference() *xpv2.Reference {
+// GetProviderConfigReference of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
-// GetWriteConnectionSecretToReference of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+// GetWriteConnectionSecretToReference of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
-// SetConditions of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) SetConditions(c ...xpv2.Condition) {
+// SetConditions of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
-// SetDeletionPolicy of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+// SetDeletionPolicy of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
-// SetManagementPolicies of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+// SetManagementPolicies of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
-// SetProviderConfigReference of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) SetProviderConfigReference(r *xpv2.Reference) {
+// SetProviderConfigReference of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
-// SetWriteConnectionSecretToReference of this FoldersPolicyBinding.
-func (mg *FoldersPolicyBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+// SetWriteConnectionSecretToReference of this FolderPolicyBinding.
+func (mg *FolderPolicyBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -207,53 +207,53 @@ func (mg *OAuthClientCredential) SetWriteConnectionSecretToReference(r *xpv2.Sec
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
-// GetCondition of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+// GetCondition of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
-// GetDeletionPolicy of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
+// GetDeletionPolicy of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
-// GetManagementPolicies of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) GetManagementPolicies() xpv2.ManagementPolicies {
+// GetManagementPolicies of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
-// GetProviderConfigReference of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) GetProviderConfigReference() *xpv2.Reference {
+// GetProviderConfigReference of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
-// GetWriteConnectionSecretToReference of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+// GetWriteConnectionSecretToReference of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
-// SetConditions of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) SetConditions(c ...xpv2.Condition) {
+// SetConditions of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
-// SetDeletionPolicy of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+// SetDeletionPolicy of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
-// SetManagementPolicies of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+// SetManagementPolicies of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
-// SetProviderConfigReference of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) SetProviderConfigReference(r *xpv2.Reference) {
+// SetProviderConfigReference of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
-// SetWriteConnectionSecretToReference of this OrganizationsPolicyBinding.
-func (mg *OrganizationsPolicyBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+// SetWriteConnectionSecretToReference of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
@@ -307,53 +307,53 @@ func (mg *PrincipalAccessBoundaryPolicy) SetWriteConnectionSecretToReference(r *
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
-// GetCondition of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+// GetCondition of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
-// GetDeletionPolicy of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
+// GetDeletionPolicy of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
-// GetManagementPolicies of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) GetManagementPolicies() xpv2.ManagementPolicies {
+// GetManagementPolicies of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
-// GetProviderConfigReference of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) GetProviderConfigReference() *xpv2.Reference {
+// GetProviderConfigReference of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
-// GetWriteConnectionSecretToReference of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+// GetWriteConnectionSecretToReference of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
-// SetConditions of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) SetConditions(c ...xpv2.Condition) {
+// SetConditions of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
-// SetDeletionPolicy of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+// SetDeletionPolicy of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
-// SetManagementPolicies of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+// SetManagementPolicies of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
-// SetProviderConfigReference of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) SetProviderConfigReference(r *xpv2.Reference) {
+// SetProviderConfigReference of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
-// SetWriteConnectionSecretToReference of this ProjectsPolicyBinding.
-func (mg *ProjectsPolicyBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+// SetWriteConnectionSecretToReference of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 

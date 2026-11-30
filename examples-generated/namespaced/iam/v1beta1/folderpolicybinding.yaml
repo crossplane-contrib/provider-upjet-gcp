@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: iam.gcp.m.upbound.io/v1beta1
+kind: FolderPolicyBinding
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/folderpolicybinding
+  labels:
+    testing.upbound.io/example-name: binding-for-all-folder-principals
+  name: binding-for-all-folder-principals
+  namespace: upbound-system
+spec:
+  forProvider:
+    displayName: binding for all principals in the folder
+    folderSelector:
+      matchLabels:
+        testing.upbound.io/example-name: folder
+    location: global
+    policyKind: PRINCIPAL_ACCESS_BOUNDARY
+    policySelector:
+      matchLabels:
+        testing.upbound.io/example-name: pab_policy
+    target:
+      principalSet: //cloudresourcemanager.googleapis.com/folders/${google_folder.folder.folder_id}
+
+---
+
+apiVersion: cloudplatform.gcp.m.upbound.io/v1beta1
+kind: Folder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/folderpolicybinding
+  labels:
+    testing.upbound.io/example-name: folder
+  name: folder
+  namespace: upbound-system
+spec:
+  forProvider:
+    deletionProtection: false
+    displayName: my folder
+    parentSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: iam.gcp.m.upbound.io/v1beta1
+kind: PrincipalAccessBoundaryPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1beta1/folderpolicybinding
+  labels:
+    testing.upbound.io/example-name: pab_policy
+  name: pab-policy
+  namespace: upbound-system
+spec:
+  forProvider:
+    displayName: binding for all principals in the folder
+    location: global
+    organization: "123456789"
