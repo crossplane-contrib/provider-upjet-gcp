@@ -28,7 +28,7 @@ spec:
     mainVersionId: v1
     versions:
     - description: v1 version of the example wasm plugin
-      imageUri: us-docker.pkg.dev/official-provider-testing/wasm-plugin-quay-proxy/kuadrant/wasm-shim:v0.12.4
+      imageUri: us-docker.pkg.dev/${data.cloudplatform_project.projectId}/wasm-plugin-quay-proxy/kuadrant/wasm-shim:v0.12.4
       labels:
         test_label: test_value
       versionName: v1
