@@ -12,12 +12,85 @@ import (
 	xpresource "github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	resource "github.com/crossplane/upjet/v2/pkg/resource"
 	errors "github.com/pkg/errors"
+	common "github.com/upbound/provider-gcp/v3/config/cluster/common"
 	apisresolver "github.com/upbound/provider-gcp/v3/internal/apis"
 	client "sigs.k8s.io/controller-runtime/pkg/client"
 )
 
-func (mg *OAuthClientCredential) ResolveReferences( // ResolveReferences of this OAuthClientCredential.
+func (mg *FolderPolicyBinding) ResolveReferences( // ResolveReferences of this FolderPolicyBinding.
 	ctx context.Context, c client.Reader) error {
+	var m xpresource.Managed
+	var l xpresource.ManagedList
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+	{
+		m, l, err = apisresolver.GetManagedResource("cloudplatform.gcp.upbound.io", "v1beta1", "Folder", "FolderList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Folder),
+			Extract:      common.ExtractFolderID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.FolderRef,
+			Selector:     mg.Spec.ForProvider.FolderSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Folder")
+	}
+	mg.Spec.ForProvider.Folder = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.FolderRef = rsp.ResolvedReference
+	{
+		m, l, err = apisresolver.GetManagedResource("iam.gcp.upbound.io", "v1beta1", "PrincipalAccessBoundaryPolicy", "PrincipalAccessBoundaryPolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Policy),
+			Extract:      common.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.PolicyRef,
+			Selector:     mg.Spec.ForProvider.PolicySelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Policy")
+	}
+	mg.Spec.ForProvider.Policy = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.PolicyRef = rsp.ResolvedReference
+	{
+		m, l, err = apisresolver.GetManagedResource("iam.gcp.upbound.io", "v1beta1", "PrincipalAccessBoundaryPolicy", "PrincipalAccessBoundaryPolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Policy),
+			Extract:      common.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.InitProvider.PolicyRef,
+			Selector:     mg.Spec.InitProvider.PolicySelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Policy")
+	}
+	mg.Spec.InitProvider.Policy = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.PolicyRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this OAuthClientCredential.
+func (mg *OAuthClientCredential) ResolveReferences(ctx context.Context, c client.Reader) error {
 	var m xpresource.Managed
 	var l xpresource.ManagedList
 	r := reference.NewAPIResolver(c, mg)
@@ -64,6 +137,150 @@ func (mg *OAuthClientCredential) ResolveReferences( // ResolveReferences of this
 	}
 	mg.Spec.ForProvider.Oauthclient = reference.ToPtrValue(rsp.ResolvedValue)
 	mg.Spec.ForProvider.OauthclientRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this OrganizationPolicyBinding.
+func (mg *OrganizationPolicyBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
+	var m xpresource.Managed
+	var l xpresource.ManagedList
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+	{
+		m, l, err = apisresolver.GetManagedResource("iam.gcp.upbound.io", "v1beta1", "PrincipalAccessBoundaryPolicy", "PrincipalAccessBoundaryPolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Policy),
+			Extract:      common.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.PolicyRef,
+			Selector:     mg.Spec.ForProvider.PolicySelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Policy")
+	}
+	mg.Spec.ForProvider.Policy = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.PolicyRef = rsp.ResolvedReference
+	{
+		m, l, err = apisresolver.GetManagedResource("iam.gcp.upbound.io", "v1beta1", "PrincipalAccessBoundaryPolicy", "PrincipalAccessBoundaryPolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Policy),
+			Extract:      common.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.InitProvider.PolicyRef,
+			Selector:     mg.Spec.InitProvider.PolicySelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Policy")
+	}
+	mg.Spec.InitProvider.Policy = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.PolicyRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this ProjectPolicyBinding.
+func (mg *ProjectPolicyBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
+	var m xpresource.Managed
+	var l xpresource.ManagedList
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+	{
+		m, l, err = apisresolver.GetManagedResource("iam.gcp.upbound.io", "v1beta1", "PrincipalAccessBoundaryPolicy", "PrincipalAccessBoundaryPolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Policy),
+			Extract:      common.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.PolicyRef,
+			Selector:     mg.Spec.ForProvider.PolicySelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Policy")
+	}
+	mg.Spec.ForProvider.Policy = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.PolicyRef = rsp.ResolvedReference
+	{
+		m, l, err = apisresolver.GetManagedResource("cloudplatform.gcp.upbound.io", "v1beta1", "Project", "ProjectList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Project),
+			Extract:      common.ExtractProjectID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.ProjectRef,
+			Selector:     mg.Spec.ForProvider.ProjectSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Project")
+	}
+	mg.Spec.ForProvider.Project = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ProjectRef = rsp.ResolvedReference
+	{
+		m, l, err = apisresolver.GetManagedResource("iam.gcp.upbound.io", "v1beta1", "PrincipalAccessBoundaryPolicy", "PrincipalAccessBoundaryPolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Policy),
+			Extract:      common.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.InitProvider.PolicyRef,
+			Selector:     mg.Spec.InitProvider.PolicySelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Policy")
+	}
+	mg.Spec.InitProvider.Policy = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.PolicyRef = rsp.ResolvedReference
+	{
+		m, l, err = apisresolver.GetManagedResource("cloudplatform.gcp.upbound.io", "v1beta1", "Project", "ProjectList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Project),
+			Extract:      common.ExtractProjectID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.InitProvider.ProjectRef,
+			Selector:     mg.Spec.InitProvider.ProjectSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Project")
+	}
+	mg.Spec.InitProvider.Project = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.ProjectRef = rsp.ResolvedReference
 
 	return nil
 }

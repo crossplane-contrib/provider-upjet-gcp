@@ -10,8 +10,12 @@ import (
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
 	denypolicy "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/denypolicy"
+	folderpolicybinding "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/folderpolicybinding"
 	oauthclient "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/oauthclient"
 	oauthclientcredential "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/oauthclientcredential"
+	organizationpolicybinding "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/organizationpolicybinding"
+	principalaccessboundarypolicy "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/principalaccessboundarypolicy"
+	projectpolicybinding "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/projectpolicybinding"
 	workloadidentitypool "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/workloadidentitypool"
 	workloadidentitypoolprovider "github.com/upbound/provider-gcp/v3/internal/controller/cluster/iam/workloadidentitypoolprovider"
 )
@@ -21,8 +25,12 @@ import (
 func Setup_iam(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		denypolicy.Setup,
+		folderpolicybinding.Setup,
 		oauthclient.Setup,
 		oauthclientcredential.Setup,
+		organizationpolicybinding.Setup,
+		principalaccessboundarypolicy.Setup,
+		projectpolicybinding.Setup,
 		workloadidentitypool.Setup,
 		workloadidentitypoolprovider.Setup,
 	} {
@@ -38,8 +46,12 @@ func Setup_iam(mgr ctrl.Manager, o controller.Options) error {
 func SetupGated_iam(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		denypolicy.SetupGated,
+		folderpolicybinding.SetupGated,
 		oauthclient.SetupGated,
 		oauthclientcredential.SetupGated,
+		organizationpolicybinding.SetupGated,
+		principalaccessboundarypolicy.SetupGated,
+		projectpolicybinding.SetupGated,
 		workloadidentitypool.SetupGated,
 		workloadidentitypoolprovider.SetupGated,
 	} {
@@ -54,8 +66,12 @@ func SetupGated_iam(mgr ctrl.Manager, o controller.Options) error {
 func SetupWebhookWithManager_iam(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
 		denypolicy.SetupWebhookWithManager,
+		folderpolicybinding.SetupWebhookWithManager,
 		oauthclient.SetupWebhookWithManager,
 		oauthclientcredential.SetupWebhookWithManager,
+		organizationpolicybinding.SetupWebhookWithManager,
+		principalaccessboundarypolicy.SetupWebhookWithManager,
+		projectpolicybinding.SetupWebhookWithManager,
 		workloadidentitypool.SetupWebhookWithManager,
 		workloadidentitypoolprovider.SetupWebhookWithManager,
 	} {

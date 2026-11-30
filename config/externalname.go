@@ -1099,6 +1099,14 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"google_iam_oauth_client": config.TemplatedStringAsIdentifier("oauth_client_id", "projects/{{ if .parameters.project }}{{ .parameters.project }}{{ else }}{{ .setup.configuration.project }}{{ end }}/locations/{{ .parameters.location }}/oauthClients/{{ .external_name }}"),
 	// Imported by using the following projects/{{project}}/locations/{{location}}/oauthClients/{{oauthclient}}/credentials/{{oauth_client_credential_id}}
 	"google_iam_oauth_client_credential": config.TemplatedStringAsIdentifier("oauth_client_credential_id", "projects/{{ if .parameters.project }}{{ .parameters.project }}{{ else }}{{ .setup.configuration.project }}{{ end }}/locations/{{ .parameters.location }}/oauthClients/{{ .parameters.oauthclient }}/credentials/{{ .external_name }}"),
+	// Imported by using the following format: organizations/{{organization}}/locations/{{location}}/principalAccessBoundaryPolicies/{{principal_access_boundary_policy_id}}
+	"google_iam_principal_access_boundary_policy": config.TemplatedStringAsIdentifier("principal_access_boundary_policy_id", "organizations/{{ .parameters.organization }}/locations/{{ .parameters.location }}/principalAccessBoundaryPolicies/{{ .external_name }}"),
+	// Imported by using the following format: projects/{{project}}/locations/{{location}}/policyBindings/{{policy_binding_id}}
+	"google_iam_projects_policy_binding": config.TemplatedStringAsIdentifier("policy_binding_id", "projects/{{ if .parameters.project }}{{ .parameters.project }}{{ else }}{{ .setup.configuration.project }}{{ end }}/locations/{{ .parameters.location }}/policyBindings/{{ .external_name }}"),
+	// Imported by using the following format: folders/{{folder}}/locations/{{location}}/policyBindings/{{policy_binding_id}}
+	"google_iam_folders_policy_binding": config.TemplatedStringAsIdentifier("policy_binding_id", "folders/{{ .parameters.folder }}/locations/{{ .parameters.location }}/policyBindings/{{ .external_name }}"),
+	// Imported by using the following format: organizations/{{organization}}/locations/{{location}}/policyBindings/{{policy_binding_id}}
+	"google_iam_organizations_policy_binding": config.TemplatedStringAsIdentifier("policy_binding_id", "organizations/{{ .parameters.organization }}/locations/{{ .parameters.location }}/policyBindings/{{ .external_name }}"),
 
 	// datalossprevention
 	//
