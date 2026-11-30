@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: networkservices.gcp.m.upbound.io/v1beta1
+kind: WasmPlugin
+metadata:
+  annotations:
+    meta.upbound.io/example-id: networkservices/v1beta1/wasmplugin
+  labels:
+    testing.upbound.io/example-name: wasm_plugin
+  name: wasm-plugin
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: my wasm plugin from a docker repository
+    labels:
+      test_label: test_value
+    logConfig:
+      enable: true
+      minLogLevel: WARN
+      sampleRate: 1
+    mainVersionId: v1
+    versions:
+    - description: v1 version of my wasm plugin
+      imageUri: us-central1-docker.pkg.dev/${data.google_project.project.name}/my-artifact-registry-docker-repository/my-wasm-plugin-data:prod
+      labels:
+        test_label: test_value
+      versionName: v1

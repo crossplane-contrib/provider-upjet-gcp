@@ -375,6 +375,7 @@ import (
 	urllists "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/networksecurity/urllists"
 	gateway "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/networkservices/gateway"
 	lbtrafficextension "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/networkservices/lbtrafficextension"
+	wasmplugin "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/networkservices/wasmplugin"
 	environmentnotebooks "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/notebooks/environment"
 	instancenotebooks "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/notebooks/instance"
 	instanceiammembernotebooks "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/notebooks/instanceiammember"
@@ -824,6 +825,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		urllists.Setup,
 		gateway.Setup,
 		lbtrafficextension.Setup,
+		wasmplugin.Setup,
 		environmentnotebooks.Setup,
 		instancenotebooks.Setup,
 		instanceiammembernotebooks.Setup,
@@ -1279,6 +1281,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		urllists.SetupGated,
 		gateway.SetupGated,
 		lbtrafficextension.SetupGated,
+		wasmplugin.SetupGated,
 		environmentnotebooks.SetupGated,
 		instancenotebooks.SetupGated,
 		instanceiammembernotebooks.SetupGated,
@@ -1733,6 +1736,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		urllists.SetupWebhookWithManager,
 		gateway.SetupWebhookWithManager,
 		lbtrafficextension.SetupWebhookWithManager,
+		wasmplugin.SetupWebhookWithManager,
 		environmentnotebooks.SetupWebhookWithManager,
 		instancenotebooks.SetupWebhookWithManager,
 		instanceiammembernotebooks.SetupWebhookWithManager,
