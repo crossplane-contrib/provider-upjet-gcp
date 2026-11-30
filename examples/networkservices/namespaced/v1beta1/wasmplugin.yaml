@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# The plugin image is Kuadrant's public wasm-shim (quay.io/kuadrant/wasm-shim),
+# pulled through an Artifact Registry remote repository. v0.12.4 is pinned
+# because later releases exceed the 5 MiB plugin.wasm limit. The repository
+# name is fixed because versions[].imageUri has to repeat it.
+
+apiVersion: networkservices.gcp.m.upbound.io/v1beta1
+kind: WasmPlugin
+metadata:
+  annotations:
+    meta.upbound.io/example-id: networkservices/v1beta1/wasmplugin
+  labels:
+    testing.upbound.io/example-name: wasm_plugin
+  name: example-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: example wasm plugin from a quay.io remote repository
+    labels:
+      test_label: test_value
+    location: global
+    logConfig:
+      enable: true
+      minLogLevel: WARN
+      sampleRate: 1
+    mainVersionId: v1
+    versions:
+    - description: v1 version of the example wasm plugin
+      imageUri: us-docker.pkg.dev/official-provider-testing/wasm-plugin-quay-proxy-ns/kuadrant/wasm-shim:v0.12.4
+      labels:
+        test_label: test_value
+      versionName: v1
+
+---
+
+apiVersion: artifact.gcp.m.upbound.io/v1beta1
+kind: RegistryRepository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: networkservices/v1beta1/wasmplugin
+  labels:
+    testing.upbound.io/example-name: wasm_plugin_repository
+  name: wasm-plugin-quay-proxy-ns
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: remote repository proxying quay.io for the wasm plugin example
+    format: DOCKER
+    location: us
+    mode: REMOTE_REPOSITORY
+    remoteRepositoryConfig:
+      description: quay.io
+      dockerRepository:
+        customRepository:
+          uri: https://quay.io
