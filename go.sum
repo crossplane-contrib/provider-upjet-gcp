@@ -296,8 +296,6 @@ github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1 h1:2yPUd7esMOpuTaG3y1iEla1i
 github.com/hashicorp/terraform-plugin-sdk/v2 v2.40.1/go.mod h1:sq8qsxh+PwdvTQFcd17kfCoBgQo46ADNMvCpKE7t/gY=
 github.com/hashicorp/terraform-plugin-testing v1.15.0 h1:/fimKyl0YgD7aAtJkuuAZjwBASXhCIwWqMbDLnKLMe4=
 github.com/hashicorp/terraform-plugin-testing v1.15.0/go.mod h1:bGXMw7bE95EiZhSBV3rM2W8TiffaPTDuLS+HFI/lIYs=
-github.com/hashicorp/terraform-provider-google v1.20.1-0.20260904214527-bca0b6d600be h1:qsdSsurKIy5LyjWA1oqyWPnWJn6adHCYX+eWjs3Ketc=
-github.com/hashicorp/terraform-provider-google v1.20.1-0.20260904214527-bca0b6d600be/go.mod h1:+TMdWd4+M9PTJoIV2mgqJXtYaZCcythKZtGkGo3Y0FE=
 github.com/hashicorp/terraform-registry-address v0.4.0 h1:S1yCGomj30Sao4l5BMPjTGZmCNzuv7/GDTDX99E9gTk=
 github.com/hashicorp/terraform-registry-address v0.4.0/go.mod h1:LRS1Ay0+mAiRkUyltGT+UHWkIqTFvigGn/LbMshfflE=
 github.com/hashicorp/terraform-svchost v0.1.1 h1:EZZimZ1GxdqFRinZ1tpJwVxxt49xc/S52uzrw4x0jKQ=
@@ -448,6 +446,8 @@ github.com/tidwall/sjson v1.2.5 h1:kLy8mja+1c9jlljvWTlSazM7cKDRfJuR/bOJhcY5NcY=
 github.com/tidwall/sjson v1.2.5/go.mod h1:Fvgq9kS/6ociJEDnK0Fk1cpYF4FIW6ZF7LAe+6jwd28=
 github.com/tmccombs/hcl2json v0.3.3 h1:+DLNYqpWE0CsOQiEZu+OZm5ZBImake3wtITYxQ8uLFQ=
 github.com/tmccombs/hcl2json v0.3.3/go.mod h1:Y2chtz2x9bAeRTvSibVRVgbLJhLJXKlUeIvjeVdnm4w=
+github.com/upbound/terraform-provider-google v0.0.0-20261201122323-acdefa51782b h1:Da57RGiJevH2KR+wt8fE31ChYBF+WX4cHtkwGMmns+s=
+github.com/upbound/terraform-provider-google v0.0.0-20261201122323-acdefa51782b/go.mod h1:+TMdWd4+M9PTJoIV2mgqJXtYaZCcythKZtGkGo3Y0FE=
 github.com/upbound/uptest v0.12.1-0.20260728095952-c230a8044006 h1:j4vaCxXdTtUmNUMX8UAXbDtgE/Tw6s2WLEJryUyBGiY=
 github.com/upbound/uptest v0.12.1-0.20260728095952-c230a8044006/go.mod h1:cuujm9YkUiUW2CC0XRIh6bVPDjfS8kbGI9t5T5TSJzk=
 github.com/vmihailenco/msgpack v3.3.3+incompatible/go.mod h1:fy3FlTQTDXWkZ7Bh6AcGMlsjHatGryHQYUTf1ShIgkk=
