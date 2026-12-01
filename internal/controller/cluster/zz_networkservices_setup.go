@@ -11,6 +11,7 @@ import (
 
 	gateway "github.com/upbound/provider-gcp/v3/internal/controller/cluster/networkservices/gateway"
 	lbtrafficextension "github.com/upbound/provider-gcp/v3/internal/controller/cluster/networkservices/lbtrafficextension"
+	wasmplugin "github.com/upbound/provider-gcp/v3/internal/controller/cluster/networkservices/wasmplugin"
 )
 
 // Setup_networkservices creates all controllers with the supplied logger and adds them to
@@ -19,6 +20,7 @@ func Setup_networkservices(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		gateway.Setup,
 		lbtrafficextension.Setup,
+		wasmplugin.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -33,6 +35,7 @@ func SetupGated_networkservices(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		gateway.SetupGated,
 		lbtrafficextension.SetupGated,
+		wasmplugin.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -46,6 +49,7 @@ func SetupWebhookWithManager_networkservices(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
 		gateway.SetupWebhookWithManager,
 		lbtrafficextension.SetupWebhookWithManager,
+		wasmplugin.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err
