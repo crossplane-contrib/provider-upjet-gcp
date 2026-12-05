@@ -88,6 +88,7 @@ var groupMap = map[string]GroupKindCalculator{
 	"google_model_armor.+":                  ReplaceGroupWords("", 2),
 	"google_network_management.+":           ReplaceGroupWords("", 2),
 	"google_network_services.+":             ReplaceGroupWords("", 2),
+	"google_workload_identity.+":            ReplaceGroupWords("", 2),
 	"google_network_connectivity.+":         ReplaceGroupWords("", 2),
 	"google_network_security.+":             ReplaceGroupWords("", 2),
 	"google_resource_manager.+":             ReplaceGroupWords("", 2),

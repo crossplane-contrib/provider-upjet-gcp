@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: workloadidentity.gcp.upbound.io/v1beta1
+kind: ServiceAgent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workloadidentity/v1beta1/serviceagent
+  labels:
+    testing.upbound.io/example-name: primary
+  name: primary
+spec:
+  forProvider:
+    parent: projects/${data.google_project.project.number}/locations/global/serviceProducers/healthcare.googleapis.com
