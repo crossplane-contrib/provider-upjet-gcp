@@ -1291,6 +1291,14 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	//
 	"google_model_armor_template":     config.TemplatedStringAsIdentifier("template_id", "projects/{{ if .parameters.project }}{{ .parameters.project }}{{ else }}{{ .setup.configuration.project }}{{ end }}/locations/{{ .parameters.location }}/templates/{{ .external_name }}"),
 	"google_model_armor_floorsetting": config.TemplatedStringAsIdentifier("", "{{ .parameters.parent }}/locations/{{ .parameters.location }}/floorSetting"),
+
+	// workloadidentity
+	//
+	// The ID is {{parent}}/{{name}}, where name is returned by the API. The
+	// resource cannot be imported, read or deleted: creating it asks Google
+	// Cloud to generate the service producer's service agents, which then
+	// stay for the life of the project.
+	"google_workload_identity_service_agent": config.IdentifierFromProvider,
 }
 
 // storageInsightsReportConfig configures the external name for
