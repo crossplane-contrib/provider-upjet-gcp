@@ -9,6 +9,7 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
+	backupschedule "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/firestore/backupschedule"
 	database "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/firestore/database"
 	field "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/firestore/field"
 	index "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/firestore/index"
@@ -18,6 +19,7 @@ import (
 // the supplied manager.
 func Setup_firestore(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		backupschedule.Setup,
 		database.Setup,
 		field.Setup,
 		index.Setup,
@@ -33,6 +35,7 @@ func Setup_firestore(mgr ctrl.Manager, o controller.Options) error {
 // the supplied manager gated.
 func SetupGated_firestore(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		backupschedule.SetupGated,
 		database.SetupGated,
 		field.SetupGated,
 		index.SetupGated,
@@ -47,6 +50,7 @@ func SetupGated_firestore(mgr ctrl.Manager, o controller.Options) error {
 // SetupWebhookWithManager_firestore registers conversion webhooks for all resource kinds in the group.
 func SetupWebhookWithManager_firestore(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
+		backupschedule.SetupWebhookWithManager,
 		database.SetupWebhookWithManager,
 		field.SetupWebhookWithManager,
 		index.SetupWebhookWithManager,
