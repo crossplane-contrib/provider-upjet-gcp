@@ -17,6 +17,28 @@ import (
 // Configure configures individual resources by adding custom
 // ResourceConfigurators.
 func Configure(p *config.Provider) { //nolint:gocyclo
+	p.AddResourceConfigurator("google_apigee_api", func(r *config.Resource) {
+		r.ShortGroup = "apigee"
+		r.Kind = "API"
+		r.References["org_id"] = config.Reference{
+			TerraformName: "google_apigee_organization",
+			Extractor:     common.ExtractResourceIDFuncPath,
+		}
+	})
+	p.AddResourceConfigurator("google_apigee_api_deployment", func(r *config.Resource) {
+		r.ShortGroup = "apigee"
+		r.Kind = "APIDeployment"
+		r.References["org_id"] = config.Reference{
+			TerraformName: "google_apigee_organization",
+			Extractor:     common.ExtractResourceIDFuncPath,
+		}
+		r.References["environment"] = config.Reference{
+			TerraformName: "google_apigee_environment",
+		}
+		r.References["proxy_id"] = config.Reference{
+			TerraformName: "google_apigee_api",
+		}
+	})
 	p.AddResourceConfigurator("google_apigee_endpoint_attachment", func(r *config.Resource) {
 		r.References["service_attachment"] = config.Reference{
 			TerraformName: "google_compute_service_attachment",
