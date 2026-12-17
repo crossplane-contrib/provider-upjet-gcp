@@ -449,3 +449,38 @@ func TestManagedKafkaACLGetExternalNameFn(t *testing.T) {
 		})
 	}
 }
+
+func TestFirestoreIndexSetIdentifierArgumentFn(t *testing.T) {
+	const indexName = "projects/my-project/databases/my-database/collectionGroups/my-collection/indexes/my-index"
+
+	type args struct {
+		base         map[string]any
+		externalName string
+	}
+	cases := map[string]struct {
+		args args
+		want map[string]any
+	}{
+		"NameFromExternalName": {
+			args: args{
+				base:         map[string]any{"collection": "my-collection"},
+				externalName: indexName,
+			},
+			want: map[string]any{"collection": "my-collection", "name": indexName},
+		},
+		"EmptyExternalName": {
+			args: args{
+				base: map[string]any{"collection": "my-collection"},
+			},
+			want: map[string]any{"collection": "my-collection"},
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			terraformPluginSDKExternalNameConfigs["google_firestore_index"].SetIdentifierArgumentFn(tc.args.base, tc.args.externalName)
+			if diff := cmp.Diff(tc.want, tc.args.base); diff != "" {
+				t.Errorf("SetIdentifierArgumentFn(): -want, +got:\n%s", diff)
+			}
+		})
+	}
+}

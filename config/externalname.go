@@ -601,7 +601,8 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// server-generated path projects/{{project}}/databases/{{database}}/collectionGroups/{{collection}}/indexes/{{server_generated_id}}
 	// This resource creates a Firestore Index on a project that already has Firestore enabled
 	// Requires project level IAM permissions
-	"google_firestore_index": config.IdentifierFromProvider,
+	// Please see the identifierFromProviderWithComputedName function for details.
+	"google_firestore_index": identifierFromProviderWithComputedName(),
 	// Imported by using the following format: projects/{{project}}/databases/{{database}}/collectionGroups/{{collection}}/fields/{{field}}
 	// This resource creates a Firestore Field on a project that already has Firestore enabled
 	// Requires project level IAM permissions
