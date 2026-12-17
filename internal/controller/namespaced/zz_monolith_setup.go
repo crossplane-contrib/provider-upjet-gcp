@@ -453,6 +453,7 @@ import (
 	tensorboard "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/vertexai/tensorboard"
 	connectorvpcaccess "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/vpcaccess/connector"
 	workflow "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/workflows/workflow"
+	serviceagent "github.com/upbound/provider-gcp/v3/internal/controller/namespaced/workloadidentity/serviceagent"
 )
 
 // Setup_monolith creates all controllers with the supplied logger and adds them to
@@ -903,6 +904,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		tensorboard.Setup,
 		connectorvpcaccess.Setup,
 		workflow.Setup,
+		serviceagent.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -1359,6 +1361,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		tensorboard.SetupGated,
 		connectorvpcaccess.SetupGated,
 		workflow.SetupGated,
+		serviceagent.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -1814,6 +1817,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		tensorboard.SetupWebhookWithManager,
 		connectorvpcaccess.SetupWebhookWithManager,
 		workflow.SetupWebhookWithManager,
+		serviceagent.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err

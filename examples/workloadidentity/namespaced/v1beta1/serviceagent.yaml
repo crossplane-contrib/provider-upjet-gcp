@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: workloadidentity.gcp.m.upbound.io/v1beta1
+kind: ServiceAgent
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workloadidentity/v1beta1/serviceagent
+    upjet.upbound.io/manual-intervention: "Requires the number of an existing project with the producer's API enabled, and the workloadidentity.serviceAgents.create and workloadidentity.operations.get permissions on it"
+  labels:
+    testing.upbound.io/example-name: sqladmin_service_agents
+  name: sqladmin-service-agents
+  namespace: upbound-system
+spec:
+  forProvider:
+    parent: projects/123456789012/locations/global/serviceProducers/sqladmin.googleapis.com

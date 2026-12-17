@@ -441,5 +441,6 @@
   "google_vertex_ai_reasoning_engine_iam_policy",
   "google_vertex_ai_tensorboard",
   "google_vpc_access_connector",
-  "google_workflows_workflow"
+  "google_workflows_workflow",
+  "google_workload_identity_service_agent"
 ]
