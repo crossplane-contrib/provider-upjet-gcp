@@ -606,6 +606,9 @@ var terraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// This resource creates a Firestore Field on a project that already has Firestore enabled
 	// Requires project level IAM permissions
 	"google_firestore_field": config.TemplatedStringAsIdentifier("field", "projects/{{ .setup.configuration.project }}/databases/{{ .parameters.database }}/collectionGroups/{{ .parameters.collection }}/fields/{{ .external_name }}"),
+	// Imported by using the following format: projects/{{project}}/databases/{{database}}/backupSchedules/{{name}}, where name is
+	// the server-generated backup schedule identifier
+	"google_firestore_backup_schedule": config.IdentifierFromProvider,
 
 	// gameservers
 	//

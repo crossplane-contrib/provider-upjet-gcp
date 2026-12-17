@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: firestore.gcp.upbound.io/v1beta1
+kind: BackupSchedule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: firestore/v1beta1/backupschedule
+  labels:
+    testing.upbound.io/example-name: daily-backup
+  name: daily-backup
+spec:
+  forProvider:
+    dailyRecurrence: {}
+    databaseSelector:
+      matchLabels:
+        testing.upbound.io/example-name: database
+    project: my-project-name
+    retention: 8467200s
+
+---
+
+apiVersion: firestore.gcp.upbound.io/v1beta1
+kind: Database
+metadata:
+  annotations:
+    meta.upbound.io/example-id: firestore/v1beta1/backupschedule
+  labels:
+    testing.upbound.io/example-name: database
+  name: database
+spec:
+  forProvider:
+    deleteProtectionState: DELETE_PROTECTION_ENABLED
+    deletionPolicy: DELETE
+    locationId: nam5
+    project: my-project-name
+    type: FIRESTORE_NATIVE

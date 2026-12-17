@@ -254,6 +254,7 @@
   "google_filestore_snapshot",
   "google_firebaserules_release",
   "google_firebaserules_ruleset",
+  "google_firestore_backup_schedule",
   "google_firestore_database",
   "google_firestore_field",
   "google_firestore_index",
