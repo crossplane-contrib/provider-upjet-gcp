@@ -98,6 +98,7 @@ import (
 	v1beta1vertexai "github.com/upbound/provider-gcp/v3/apis/namespaced/vertexai/v1beta1"
 	v1beta1vpcaccess "github.com/upbound/provider-gcp/v3/apis/namespaced/vpcaccess/v1beta1"
 	v1beta1workflows "github.com/upbound/provider-gcp/v3/apis/namespaced/workflows/v1beta1"
+	v1beta1workloadidentity "github.com/upbound/provider-gcp/v3/apis/namespaced/workloadidentity/v1beta1"
 )
 
 func init() {
@@ -191,6 +192,7 @@ func init() {
 		v1beta1vertexai.SchemeBuilder.AddToScheme,
 		v1beta1vpcaccess.SchemeBuilder.AddToScheme,
 		v1beta1workflows.SchemeBuilder.AddToScheme,
+		v1beta1workloadidentity.SchemeBuilder.AddToScheme,
 	)
 }
 
