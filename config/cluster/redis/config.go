@@ -19,6 +19,12 @@ func Configure(p *config.Provider) {
 
 func redisInstance(r *config.Resource) {
 	r.MarkAsRequired("region")
+	// maintenance_version is Optional+Computed and GCP advances it during
+	// scheduled maintenance. Late-initializing it pins the creation-time
+	// version, so every update after the next maintenance is rejected.
+	r.LateInitializer = config.LateInitializer{
+		IgnoredFields: []string{"maintenance_version"},
+	}
 	r.Sensitive.AdditionalConnectionDetailsFn = func(attr map[string]any) (map[string][]byte, error) {
 		conn := map[string][]byte{}
 		if host, ok := attr["host"].(string); ok {
