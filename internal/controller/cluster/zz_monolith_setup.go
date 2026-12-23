@@ -281,6 +281,7 @@ import (
 	snapshotfilestore "github.com/upbound/provider-gcp/v3/internal/controller/cluster/filestore/snapshot"
 	release "github.com/upbound/provider-gcp/v3/internal/controller/cluster/firebaserules/release"
 	ruleset "github.com/upbound/provider-gcp/v3/internal/controller/cluster/firebaserules/ruleset"
+	backupschedule "github.com/upbound/provider-gcp/v3/internal/controller/cluster/firestore/backupschedule"
 	database "github.com/upbound/provider-gcp/v3/internal/controller/cluster/firestore/database"
 	field "github.com/upbound/provider-gcp/v3/internal/controller/cluster/firestore/field"
 	index "github.com/upbound/provider-gcp/v3/internal/controller/cluster/firestore/index"
@@ -410,7 +411,7 @@ import (
 	connectionservicenetworking "github.com/upbound/provider-gcp/v3/internal/controller/cluster/servicenetworking/connection"
 	repository "github.com/upbound/provider-gcp/v3/internal/controller/cluster/sourcerepo/repository"
 	repositoryiammember "github.com/upbound/provider-gcp/v3/internal/controller/cluster/sourcerepo/repositoryiammember"
-	backupschedule "github.com/upbound/provider-gcp/v3/internal/controller/cluster/spanner/backupschedule"
+	backupschedulespanner "github.com/upbound/provider-gcp/v3/internal/controller/cluster/spanner/backupschedule"
 	databasespanner "github.com/upbound/provider-gcp/v3/internal/controller/cluster/spanner/database"
 	databaseiammember "github.com/upbound/provider-gcp/v3/internal/controller/cluster/spanner/databaseiammember"
 	instancespanner "github.com/upbound/provider-gcp/v3/internal/controller/cluster/spanner/instance"
@@ -732,6 +733,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		snapshotfilestore.Setup,
 		release.Setup,
 		ruleset.Setup,
+		backupschedule.Setup,
 		database.Setup,
 		field.Setup,
 		index.Setup,
@@ -861,7 +863,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		connectionservicenetworking.Setup,
 		repository.Setup,
 		repositoryiammember.Setup,
-		backupschedule.Setup,
+		backupschedulespanner.Setup,
 		databasespanner.Setup,
 		databaseiammember.Setup,
 		instancespanner.Setup,
@@ -1189,6 +1191,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		snapshotfilestore.SetupGated,
 		release.SetupGated,
 		ruleset.SetupGated,
+		backupschedule.SetupGated,
 		database.SetupGated,
 		field.SetupGated,
 		index.SetupGated,
@@ -1318,7 +1321,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		connectionservicenetworking.SetupGated,
 		repository.SetupGated,
 		repositoryiammember.SetupGated,
-		backupschedule.SetupGated,
+		backupschedulespanner.SetupGated,
 		databasespanner.SetupGated,
 		databaseiammember.SetupGated,
 		instancespanner.SetupGated,
@@ -1645,6 +1648,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		snapshotfilestore.SetupWebhookWithManager,
 		release.SetupWebhookWithManager,
 		ruleset.SetupWebhookWithManager,
+		backupschedule.SetupWebhookWithManager,
 		database.SetupWebhookWithManager,
 		field.SetupWebhookWithManager,
 		index.SetupWebhookWithManager,
@@ -1774,7 +1778,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		connectionservicenetworking.SetupWebhookWithManager,
 		repository.SetupWebhookWithManager,
 		repositoryiammember.SetupWebhookWithManager,
-		backupschedule.SetupWebhookWithManager,
+		backupschedulespanner.SetupWebhookWithManager,
 		databasespanner.SetupWebhookWithManager,
 		databaseiammember.SetupWebhookWithManager,
 		instancespanner.SetupWebhookWithManager,
